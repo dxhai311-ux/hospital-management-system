@@ -3,7 +3,11 @@ from data_generator.database import engine
 from sqlalchemy import text
 
 SQL_DIR = Path("sql/etl")
-LOADS = ["load_dim_department", "load_dim_doctor"]
+LOADS = [
+    "load_dim_department",
+    "load_dim_doctor",
+    "load_dim_patient"
+]
 
 def run_load(name):
     sql = (SQL_DIR / f"{name}.sql").read_text(encoding="utf-8")
