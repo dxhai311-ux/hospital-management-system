@@ -16,7 +16,19 @@ def extract_appointment():
     """, engine)
     return df
 
+def extract_patient():
+    df = pd.read_sql("""
+        SELECT  patient_id,
+                full_name, 
+                phone_number,
+                date_of_birth,
+                gender, 
+                address
+        FROM patient
+    """, engine)
+    return df
+
 if __name__ == "__main__":
-    df = extract_appointment()
+    df = extract_patient()
     print(df.shape)
     print(df.head())
