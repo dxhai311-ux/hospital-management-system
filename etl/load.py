@@ -6,7 +6,8 @@ SQL_DIR = Path("sql/etl")
 LOADS = [
     "load_dim_department",
     "load_dim_doctor",
-    "load_dim_patient"
+    "load_dim_patient",
+    "load_dim_date",
 ]
 
 def run_load(name):
