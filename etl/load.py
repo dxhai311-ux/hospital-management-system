@@ -17,6 +17,9 @@ def run_load(name):
     with engine.begin() as connection:
         connection.execute(text(sql))
 
-if __name__ == "__main__":
+def load_all():
     for name in LOADS:
         run_load(name)
+
+if __name__ == "__main__":
+    load_all()
