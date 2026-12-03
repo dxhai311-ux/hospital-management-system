@@ -9,6 +9,7 @@ CHECKS = [
     "reconcile_appointment",
     "reconcile_patient",
     "reconcile_doctor",
+    "reconcile_department"
 ]
 
 def run_check(name):
