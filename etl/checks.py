@@ -7,7 +7,8 @@ from data_generator.logging_config import setup_logging
 SQL_DIR = Path("sql/checks")
 CHECKS = [
     "reconcile_appointment",
-    "reconcile_patient"
+    "reconcile_patient",
+    "reconcile_doctor",
 ]
 
 def run_check(name):
