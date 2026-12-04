@@ -1,6 +1,9 @@
 from pathlib import Path
 from data_generator.database import engine
 from sqlalchemy import text
+import logging
+
+logger = logging.getLogger(__name__)
 
 SQL_DIR = Path("sql/etl")
 LOADS = [
@@ -8,8 +11,8 @@ LOADS = [
     "load_dim_doctor",
     "load_dim_patient",
     "load_dim_date",
-    "load_fact_appointment",
-    "remove_rejected_fact_appointment"
+    "remove_rejected_fact_appointment",
+    "load_fact_appointment"
 ]
 
 def run_load(name):
@@ -18,8 +21,12 @@ def run_load(name):
         connection.execute(text(sql))
 
 def load_all():
+    logger.info("Starting all loads")
     for name in LOADS:
+        logger.info(f"Running load: {name}")
         run_load(name)
+        logger.info(f"Load {name} completed")
+    logger.info("All loads completed")
 
 if __name__ == "__main__":
     load_all()
