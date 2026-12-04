@@ -4,6 +4,8 @@ import pandas as pd
 import logging
 from data_generator.logging_config import setup_logging
 
+logger = logging.getLogger(__name__)
+
 SQL_DIR = Path("sql/checks")
 CHECKS = [
     "reconcile_appointment",
@@ -19,13 +21,15 @@ def run_check(name):
     return df.loc[0, "is_match"]
 
 def run_all_checks():
+    logger.info("Starting reconciliation checks")
     for name in CHECKS:
         check = run_check(name)
         if check == True:
-            logging.info(f"Check {name} passed")
+            logger.info(f"Check {name} passed")
         else:
-            logging.error(f"Check {name} failed")
+            logger.error(f"Check {name} failed")
             raise ValueError(f"Check {name} failed")
+    logger.info("All reconciliation checks passed")
 
 if __name__ == "__main__":
     setup_logging()
