@@ -34,6 +34,7 @@ def stage_patient():
     logger.info(f"Wrote {len(clean_df)} rows to staging.patient")
     write_rejected(duplicate_df, "patient", "duplicate patient (same name, date_of_birth, phone, address)")
     logger.info(f"Wrote {len(duplicate_df)} rows to staging.patient_rejected for duplicates")
+    logger.info(f"Staging for patient table completed with {len(clean_df)} valid rows and {len(duplicate_df)} rejected rows")
 
 def stage_appointment():
     logger.info("Starting staging for appointment table")
@@ -46,11 +47,13 @@ def stage_appointment():
     logger.info(f"Wrote {len(valid_df)} rows to staging.appointment")
     write_rejected(invalid_df, "appointment", "appointment_time outside 08:00 - 16:30")
     logger.info(f"Wrote {len(invalid_df)} rows to staging.appointment_rejected for invalid times")
+    logger.info(f"Staging for appointment table completed with {len(valid_df)} valid rows and {len(invalid_df)} rejected rows")
 
 def stage_all():
     logger.info("Starting staging for all tables")
     stage_patient()
     stage_appointment()
+    logger.info("Staging for all tables completed")
 
 if __name__ == "__main__":
     stage_all()
