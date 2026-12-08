@@ -12,7 +12,9 @@ LOADS = [
     "load_dim_patient",
     "load_dim_date",
     "remove_rejected_fact_appointment",
-    "load_fact_appointment"
+    "load_fact_appointment",
+    "remove_rejected_fact_revenue",
+    "load_fact_revenue"
 ]
 
 def run_load(name):
