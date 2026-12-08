@@ -28,7 +28,25 @@ def extract_patient():
     """, engine)
     return df
 
+def extract_payment():
+    df = pd.read_sql("""
+        SELECT 
+	        p.payment_id,
+	        a.patient_id,
+	        d.doctor_id,
+	        d.department_id,
+	        p.payment_date,
+	        i.issued_date,
+	        p.payment_amount,
+	        p.payment_method
+        FROM payment p 
+        JOIN invoice i ON p.invoice_id = i.invoice_id
+        JOIN medical_record mr ON i.medical_record_id = mr.medical_record_id
+        JOIN appointment a ON mr.appointment_id = a.appointment_id
+        JOIN doctor d ON d.doctor_id = a.doctor_id
+    """, engine)
+    return df
+
 if __name__ == "__main__":
-    df = extract_patient()
-    print(df.shape)
-    print(df.head())
+    df = extract_payment()
+    print(df["payment_id"].is_unique)
