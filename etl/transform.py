@@ -1,6 +1,7 @@
 from etl.extract import (
     extract_appointment,
-    extract_patient
+    extract_patient,
+    extract_payment
 )
 import datetime
 
@@ -23,7 +24,12 @@ def split_duplicate_patients(df):
     unique_mask = ~duplicate_mask
     return df[unique_mask], df[duplicate_mask]
 
+def split_invalid_payment_dates(df):
+    valid_mask = df["payment_date"] >= df["issued_date"]
+    invalid_mask = ~valid_mask
+    return df[valid_mask], df[invalid_mask]
+
 if __name__ == "__main__":
-    df = extract_patient()
-    unique_df, duplicate_df = split_duplicate_patients(df)
-    print(len(unique_df), len(duplicate_df))
+    df = extract_payment()
+    valid_df, invalid_df = split_invalid_payment_dates(df)
+    print(len(valid_df), len(invalid_df))
