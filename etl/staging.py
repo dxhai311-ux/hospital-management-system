@@ -1,12 +1,15 @@
 from etl.transform import (
     transform_appointment, 
     transform_patient,
+    transform_payment,
     split_invalid_times,
-    split_duplicate_patients
+    split_duplicate_patients,
+    split_invalid_payment_dates
 )
 from etl.extract import (
     extract_appointment,
-    extract_patient
+    extract_patient,
+    extract_payment
 )
 from data_generator.database import engine
 from datetime import datetime
@@ -49,10 +52,25 @@ def stage_appointment():
     logger.info(f"Wrote {len(invalid_df)} rows to staging.appointment_rejected for invalid times")
     logger.info(f"Staging for appointment table completed with {len(valid_df)} valid rows and {len(invalid_df)} rejected rows")
 
+def stage_payment():
+    logger.info("Starting staging for payment table")
+    df = extract_payment()
+    logger.info(f"Extracted {len(df)} rows from payment table")
+    valid_df, invalid_df = split_invalid_payment_dates(df)
+    logger.info(f"Split {len(valid_df)} valid rows and {len(invalid_df)} invalid rows for payment table")
+    clean_df = transform_payment(valid_df)
+    logger.info(f"Transformed {len(clean_df)} rows for payment table")
+    write_to_staging(clean_df, "payment")
+    logger.info(f"Wrote {len(clean_df)} rows to staging.payment")
+    write_rejected(invalid_df, "payment", "payment_date is earlier than issued_date")
+    logger.info(f"Wrote {len(invalid_df)} rows to staging.payment_rejected for invalid payment dates")
+    logger.info(f"Staging for payment table completed with {len(clean_df)} valid rows and {len(invalid_df)} rejected rows")
+    
 def stage_all():
     logger.info("Starting staging for all tables")
     stage_patient()
     stage_appointment()
+    stage_payment()
     logger.info("Staging for all tables completed")
 
 if __name__ == "__main__":
