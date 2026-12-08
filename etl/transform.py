@@ -29,6 +29,10 @@ def split_invalid_payment_dates(df):
     invalid_mask = ~valid_mask
     return df[valid_mask], df[invalid_mask]
 
+def transform_payment(df):
+    df = df.drop(columns=["issued_date"])
+    return df
+
 if __name__ == "__main__":
     df = extract_payment()
     valid_df, invalid_df = split_invalid_payment_dates(df)
