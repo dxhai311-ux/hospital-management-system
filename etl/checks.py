@@ -12,7 +12,8 @@ CHECKS = [
     "reconcile_patient",
     "reconcile_doctor",
     "reconcile_department",
-    "reconcile_payment"
+    "reconcile_payment",
+    "reconcile_payment_amount"
 ]
 
 def run_check(name):
