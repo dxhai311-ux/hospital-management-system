@@ -18,7 +18,10 @@ RECONCILE_CHECKS = [
 
 STAGING_CHECKS = [
     "staging_payment_no_duplicates",
-    "staging_payment_no_negative_amount"
+    "staging_payment_no_negative_amount",
+    "staging_patient_no_duplicates",
+    "staging_appointment_no_duplicates",
+    "staging_appointment_valid_times"
 ]
 
 def run_check(name):
