@@ -24,7 +24,7 @@ SELECT
     d.specialty,
     d.employment_status,
     CURRENT_DATE AS valid_from,
-    NULL AS valid_to,
+    '9999-12-31' AS valid_to,
     TRUE AS is_current
 FROM public.doctor d
 LEFT JOIN dw.dim_doctor dd ON d.doctor_id = dd.doctor_id AND dd.is_current = TRUE
