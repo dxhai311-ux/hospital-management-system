@@ -1,7 +1,7 @@
 WITH cte AS (
 	SELECT 
 		(SELECT COUNT(*) FROM public.doctor) AS source_rows,
-		(SELECT COUNT(*) FROM dw.dim_doctor) AS loaded_rows
+		(SELECT COUNT(*) FROM dw.dim_doctor WHERE is_current = TRUE) AS loaded_rows
 )
 SELECT *,
 	CASE 
