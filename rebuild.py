@@ -35,7 +35,7 @@ def run(command):
     
 def run_generators():
     for name in GENERATORS:
-        command = ["python", "-m", f"data_generator.generators.{name}"]
+        command = [sys.executable, "-m", f"data_generator.generators.{name}"]
         run(command)
 
 def check_tools():
@@ -61,7 +61,7 @@ def rebuild():
     run([flyway, "-cleanDisabled=false", "clean"])
     run([flyway, "migrate"])
     run_generators()
-    run(["python", "-m", "data_generator.dirty_data"])
+    run([sys.executable, "-m", "data_generator.dirty_data"])
 
 if __name__ == "__main__":
     check_tools()
