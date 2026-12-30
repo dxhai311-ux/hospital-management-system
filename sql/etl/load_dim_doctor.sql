@@ -23,7 +23,14 @@ SELECT
     d.gender,
     d.specialty,
     d.employment_status,
-    CURRENT_DATE AS valid_from,
+    CASE 
+        WHEN EXISTS (
+            SELECT 1 
+            FROM dw.dim_doctor prev
+            WHERE prev.doctor_id = d.doctor_id
+        ) THEN CURRENT_DATE
+        ELSE '2020-01-01'
+    END AS valid_from,
     '9999-12-31' AS valid_to,
     TRUE AS is_current
 FROM public.doctor d
